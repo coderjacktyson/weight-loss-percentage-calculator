@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weight Loss Percentage Calculator</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#17202a}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:10px;font-size:1rem;box-sizing:border-box}button{margin-top:18px;padding:11px 22px;font-size:1rem;cursor:pointer}#result{margin-top:20px;padding:16px;background:#eef6ff;border-radius:8px;font-size:1.1rem}</style></head>
+<body><h1>Weight Loss Percentage Calculator</h1><p>Enter your starting and current weights in the same unit. Weight loss percentage = (starting − current) ÷ starting × 100.</p>
+<label for="a">Starting weight</label><input id="a" type="number" step="any" value="90">
+<label for="b">Current weight</label><input id="b" type="number" step="any" value="81">
+<button id="calc" type="button">Calculate weight loss percentage</button><div id="result" aria-live="polite"></div>
+<script>
+function fmt(n){return Number(n.toFixed(2)).toString();}
+document.getElementById('calc').addEventListener('click',function(){
+var a=parseFloat(document.getElementById('a').value),b=parseFloat(document.getElementById('b').value),r=document.getElementById('result');
+if(isNaN(a)||isNaN(b)||a<=0||b<0){r.textContent='Please enter a starting weight above zero and a non-negative current weight.';return;}
+r.textContent='Weight lost: '+fmt(a-b)+' | Weight loss percentage: '+fmt((a-b)/a*100)+'%';});
+</script></body></html>
